@@ -120,7 +120,7 @@ const TEST = [
   [4, 'A l\'exemple dels apunts (10 € · 14 € · 20 €), quant hi afegeix el detallista?', ['6 €', '4 €', '10 €', '20 €'], 'Compra a 14 € y vende a 20 €. El mayorista añade 4 €.'],
   [4, 'Un celler ven el seu vi des de la seva pròpia web. Quin canal fa servir?', ['Directe', 'Indirecte amb un majorista', 'Indirecte amb un detallista', 'Cap: internet no és un canal'], 'Entre el fabricante y el consumidor no hay nadie más que venda.'],
   [4, 'Quin és l\'ordre d\'AIDA?', ['Atenció, interès, desig, acció', 'Atenció, informació, decisió, acció', 'Acció, interès, desig, atenció', 'Anàlisi, interès, decisió, acció'], 'Ojo con la I (interès) y la D (desig).'],
-  [4, '«Truca avui i demana el teu pressupost gratis» correspon a la fase de…', ['acció', 'atenció', 'interès', 'desig'], 'Pide hacer algo: comprar, llamar o registrarse.'],
+  [4, '«Truca avui i demana el teu pressupost gratuït» correspon a la fase de…', ['acció', 'atenció', 'interès', 'desig'], 'Pide hacer algo: comprar, llamar o registrarse.'],
   [4, 'Un titular enorme i una imatge xocant busquen sobretot…', ['atenció', 'acció', 'desig', 'interès'], 'Primero, que te vean.'],
   [4, 'Un anunci que demostra amb dades que el producte compleix el que promet té un contingut…', ['racional', 'emocional', 'moral', 'cultural'], 'Sale en las notas: racional, emocional y moral.'],
 
@@ -228,3 +228,58 @@ const CASOS = [
     ['Fes un pla de màrqueting curt, amb els cinc passos.', [['Anàlisi', 'analisi'], ['Diagnòstic o DAFO', 'diagnos|dafo|amena|oportun'], ['Objectiu amb xifra i data', '\\d'], ['Estratègia', 'estrateg'], ['Màrqueting mix', 'mix|preu|producte|4p'], ['Venda', 'venda|visit|comercial']], 'Anàlisi: barri envellit, supermercat barat i restaurants que volen pa artesà. Diagnòstic (DAFO): fortalesa, la qualitat; debilitat, depèn del barri; oportunitat, els restaurants; amenaça, el supermercat. Objectiu: servir 10 restaurants abans del 30 de juny amb el forn i l\'equip actuals. Estratègia: especialitzar-se en pa artesà entregat a primera hora. Màrqueting mix: pa de massa mare, preu per volum, entrega abans de les 7 h i mostres gratis. Venda: visitar dos restaurants cada setmana i fer-ne el seguiment.'],
     ['Passa la seva oferta a SAVE, pensant en el restaurant.', [['Solució', 'soluci'], ['Accés', 'acces'], ['Valor', 'valor'], ['Educació', 'educa']], 'Solució: pa artesà fresc sense haver de fer-lo. Accés: entrega abans de les 7 h i comanda per WhatsApp. Valor: els clients del restaurant ho noten i repeteixen. Educació: mostres i consells de quin pa va millor amb cada plat.']]],
 ];
+
+// Test con justificación: [inicio de la pregunta de TEST, ideas que hay que nombrar, justificación modelo]
+const JUST = [
+  ['Segons Kotler, el màrqueting és un procés', [['Necessitats i desitjos', 'necessit|desitj|dese'], ['Intercanvi de valor', 'intercan|intercam|valor'], ['Per què no les altres', 'altres|altra|nomes|solo|part']],
+    'Kotler el defineix com el procés social i de gestió amb què persones i organitzacions obtenen el que necessiten i desitgen, mitjançant un intercanvi de productes i serveis de valor. Les altres opcions es queden curtes: la publicitat o la producció només en són una part.'],
+  ['Què vol dir la frase de Revson', [['El client compra un desig o una emoció', 'desig|emoci|esperan|aspirac|sent'], ['Més enllà del producte físic', 'mes enlla|mas alla|fisic|nomes|solo|funcio']],
+    'A la fàbrica es fa un cosmètic, però el client compra el que espera sentir: esperança, emocions i aspiracions. El màrqueting va més enllà del producte físic. Això no vol dir que la qualitat no importi.'],
+  ['Quina afirmació és correcta', [['Les necessitats ja existeixen', 'exist|no (les )?crea'], ['Les identifica i els dona forma', 'identific|forma'], ['Per què no les altres', 'publicitat|publicidad|fabricat|fabricado|altres']],
+    'Les necessitats ja existeixen: el màrqueting no les crea, les identifica i els dona forma de producte o servei. Tampoc és només publicitat, ni comença quan el producte ja està fabricat: el pla comença amb l\'anàlisi.'],
+  ['Una família contracta una alarma', [['Protegeix la casa i la família', 'proteg|protec|segur'], ['Segon nivell de Maslow', 'segon|segundo|maslow|piramide|nivell'], ['Per què no és una altra', 'no es|fisiolog|respirar|menjar']],
+    'Una alarma protegeix la casa i la família, i la seguretat física és el segon nivell de la piràmide. No és fisiològica, perquè no té a veure amb respirar, alimentar-se o descansar.'],
+  ['En quin pas del pla es fa el DAFO', [['Resumeix l\'anàlisi', 'resum|analisi'], ['Va abans dels objectius i l\'estratègia', 'abans|antes|despres|despues']],
+    'El DAFO resumeix l\'anàlisi en debilitats, amenaces, fortaleses i oportunitats. Per això és el diagnòstic: es fa després de l\'anàlisi i abans de decidir els objectius i l\'estratègia.'],
+
+  ['Qui té l\'última paraula en una compra', [['El decisor aprova la compra', 'aprova|aprueba|decid'], ['El comprador només l\'executa', 'comprador|executa|ejecuta|comanda']],
+    'El decisor és qui aprova la compra. El comprador només l\'executa, el prescriptor recomana amb expertesa i l\'influenciador opina, però no decideix.'],
+  ['Un enginyer fixa les especificacions', [['Recomana amb autoritat o expertesa', 'autorit|autorid|expert|tecnic'], ['Diferència amb l\'influenciador', 'influenci']],
+    'L\'enginyer recomana amb autoritat tècnica, i això és el que defineix el prescriptor. L\'influenciador també orienta, però sense aquesta expertesa. L\'usuari serà qui faci servir la màquina.'],
+  ['L\'entrega puntual i la devolució fàcil', [['És la quarta fase: gaudir, repetir i recomanar', 'quart|cuart|ultima|gaud|fase|disfrut'], ['Recompra i boca-orella', 'recompra|torn|vuelv|repet|boca|recoman']],
+    'Són accions de la quarta fase del procés de compra: gaudir, recordar, repetir i recomanar. Si l\'experiència després de comprar és bona, hi ha recompra i boca-orella.'],
+  ['Posicionar una marca és', [['Un lloc a la ment del client', 'ment|cap|cabeza'], ['Respecte a la competència', 'competen|altres marques|otras marcas']],
+    'El posicionament és la imatge que el client té de la marca respecte a la competència: quins atributs hi associa. No és sortir primer a Google, ni tenir més botigues, ni ser el més barat.'],
+  ['On és Ferrari al mapa de posicionament', [['Preu alt', 'preu|precio|car'], ['Es compra per emoció', 'emoci|desig|estatus|deseo'], ['Comparació amb una altra marca', 'amazon|coca']],
+    'Ferrari té un preu alt i es compra per emoció i desig, no per una necessitat pràctica. En canvi, Amazon és més funcional i de preu baix. La posició es pot discutir: el que compta és defensar-la.'],
+
+  ['Una estratègia és', [['Accions coherents', 'coheren|accions|acciones'], ['Amb l\'entorn i l\'objectiu', 'entorn|objectiu|objetivo'], ['No és una xifra amb data', 'xifra|cifra|data|fecha|com hi|camin|cami']],
+    'La paraula clau és coherència: les accions han d\'encaixar entre si, amb l\'entorn i amb l\'objectiu. És el camí. Una xifra amb data seria l\'objectiu, i on és l\'empresa avui és el punt de partida.'],
+  ['«6% de quota el 2028» és', [['Diu on volem anar', 'on vol|on es vol|arribar|meta|llegar|donde'], ['Té xifra i data', 'xifra|cifra|data|fecha|6|2028'], ['L\'estratègia és el com', 'estrateg|com |como|cami|camin']],
+    'Diu on es vol arribar, amb una xifra (6%) i una data (2028). L\'estratègia seria com arribar-hi: especialitzar-se en e-commerce de pimes. El punt de partida és el 3% de quota actual.'],
+  ['Quin d\'aquests objectius és SMART', [['Mesurable: 15%', '15|xifra|cifra|mesur'], ['Temporal: 31 de desembre', 'desembre|diciembre|data|fecha|temporal'], ['Assolible: equip actual', 'equip|assol|recurs|realist']],
+    'És específic (les comandes online), mesurable (15%), assolible amb l\'equip actual, rellevant perquè fa créixer les vendes online i temporal (31 de desembre). Els altres no tenen ni xifra ni data.'],
+  ['A l\'objectiu «Arribar al 6%', [['Té xifra i mercat', 'xifra|cifra|6|girona|mercat'], ['No diu quan: falta la T', 'quan|cuando|temporal|termini|plazo|data|fecha']],
+    'Té una xifra (6%) i un mercat concret (Girona), però no diu quan. Li falta la T de Temporal. Quedaria bé així: «Arribar al 6% de quota a Girona abans del 31 de desembre del 2028».'],
+
+  ['Quina diferència hi ha entre les 4P i SAVE', [['Canvia la perspectiva, no el contingut', 'perspectiv|mirad|punt de vista|contingut|client'], ['Com es converteixen les variables', 'soluci|valor|acces|educaci'], ['No afegeix variables noves', 'no (n\')?afeg|mateix|mismas|no anad|quatre']],
+    'No canvia el contingut, canvia la perspectiva: el producte passa a ser solució; la distribució, accés; el preu, valor, i la comunicació, educació. Són les mateixes quatre variables vistes pel client, no quatre de noves.'],
+  ['Un producte mínim viable (MVP) és', [['Versió simple per aprendre', 'simple|senzill|aprend'], ['Un exemple', 'anunci|oferta|landing|exemple|ejemplo']],
+    'L\'MVP és la versió més simple que permet aprendre del client amb dades reals. No és el producte més barat ni el definitiu: pot ser un anunci, una oferta o una landing page. Després es mesura i s\'ajusta.'],
+  ['Què passa com més llarg és el canal', [['Cada intermediari suma marge', 'marge|margen|intermedi'], ['Més difícil de controlar', 'control'], ['Un exemple', '10|14|20|exemple|ejemplo']],
+    'Cada intermediari hi afegeix el seu marge i el fabricant té menys control. A l\'exemple dels apunts, el producte surt a 10 €, el majorista el ven a 14 € i el detallista a 20 €. En un canal directe hi ha més control.'],
+  ['«Truca avui i demana el teu pressupost', [['Demana fer un pas concret', 'demana|pide|truc|pas|crida|llam|regist|compr'], ['Diferència amb les altres fases', 'atenci|interes|desig|deseo']],
+    'Demana al client que faci un pas concret ara: trucar. Les altres fases van abans: l\'atenció és que ens vegin, l\'interès que en vulguin saber més i el desig que ho vulguin.'],
+
+  ['Un camió surt mig buit', [['No es pot emmagatzemar', 'emmagatz|almacen|guardar'], ['Si no s\'usa, es perd', 'perd|pierd|caduca'], ['Diferència amb variable', 'variable|depen']],
+    'Un servei no s\'emmagatzema: l\'espai que no s\'ha venut en aquell viatge es perd. No és «variable», perquè això voldria dir que el servei canvia segons qui el fa, quan i com.'],
+  ['Per què assumeix més risc qui compra un servei', [['No el pot comparar ni provar abans', 'compar|prov|prob'], ['És intangible', 'intangib|tocar'], ['Errors i imprevistos', 'error|imprevist']],
+    'Com que el servei és intangible, el client no el pot comparar ni fer proves de qualitat abans de comprar. A més, hi pot haver errors i imprevistos. Per això s\'ha de tangibilitzar, amb informes, tracking o certificats.'],
+  ['Tangibilitzar un servei és', [['El client se\'l pot imaginar i recordar', 'imagin|record'], ['Un exemple de prova visible', 'tracking|uniform|informe|certific|camio|procés|proces|entorn']],
+    'El client no pot tocar el servei, però l\'ha de poder imaginar i recordar. Per això se li donen proves visibles: fases clares, informes, tracking o certificats. No es converteix en un producte: continua sent un servei.'],
+  ['Quines són les 3P que s\'afegeixen', [['Completen les 4P: fan 7P', '7|set |siete|4p|quatre'], ['Un exemple', 'conductor|tracking|uniform|camio|exemple|ejemplo']],
+    'Les 4P no són suficients per a un servei, i s\'hi afegeixen persones, procés i physical evidence: 4P + 3P = 7P. A TransMed són els conductors formats, el tracking en temps real i els camions retolats.'],
+].map(([p, ideas, mod]) => ({ i: TEST.findIndex((t) => t[1].startsWith(p)), ideas, mod }));
+
+// Cómo justificar (página del simulacro y PDF)
+const COMO_JUST = `<ol class="plan"><li><b>Qué es</b><span>La definición o la palabra clave: «És el decisor perquè té l'última paraula».</span></li><li><b>Dónde se ve</b><span>El dato del enunciado: «A l'enunciat diu que aprova la compra».</span></li><li><b>Qué no es</b><span>Descarta la opción más parecida: «No és el comprador, perquè aquest només executa la compra».</span></li></ol><p class="hueco-s">Con dos o tres frases basta. Si dudas entre dos opciones, escribe en qué se diferencian: muchas veces te sale la buena.</p>`;

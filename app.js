@@ -30,10 +30,12 @@ function inicio() {
   <p class="hueco-s">A las 17:30. Solo está lo que entra según la guía de la profesora. El tema B2B (5.2) no te entra porque entregaste la actividad.</p>
   <div class="hueco-m">${BLOCS.map((b) => `<button class="bloque" style="--c:${b.c}" data-b="${b.id}"><span class="n">${b.id}</span><span class="tx"><b>${b.t}</b><small>${aciertos(b.id)} de ${total(b.id)} preguntas acertadas</small></span>${FLECHA}</button>`).join('')}</div>
   ${fallos ? `<button class="btn pri ancho" data-f>Repasar mis ${fallos} fallos</button>` : ''}
-  <div class="hoja hueco-m"><h2>Si tienes dos horas</h2><ol class="plan"><li><b>30 min</b><span>Lee el resumen entero, sin memorizar.</span></li><li><b>25 min</b><span>Haz todas las preguntas tipo test y repite los fallos.</span></li><li><b>15 min</b><span>Ordena y relaciona: pasos, roles, SAVE y 7P.</span></li><li><b>50 min</b><span>Escribe las respuestas y dos casos. En un examen teórico y práctico es lo que más se nota.</span></li></ol></div>
-  <p class="suave peq hueco-s">Las preguntas están en catalán, como los apuntes; las explicaciones, en castellano. Son ejercicios de práctica: la profesora no ha publicado el formato del examen.</p>`, 'inicio');
+  <div class="hoja hueco-m"><h2>Cómo dicen que será</h2><p class="hueco-s">Según compañeros de clase, cinco preguntas de test y cinco de escribir, y en las de test hay que justificar la respuesta. No lo he visto publicado por la profesora.</p><button class="btn pri ancho" data-x>Hacer el simulacro 5 + 5</button></div>
+  <div class="hoja hueco-m"><h2>Si tienes dos horas</h2><ol class="plan"><li><b>30 min</b><span>Lee el resumen entero, sin memorizar.</span></li><li><b>25 min</b><span>Haz todas las preguntas tipo test y repite los fallos.</span></li><li><b>15 min</b><span>Cinco de test escribiendo por qué.</span></li><li><b>50 min</b><span>El simulacro 5 + 5, como si fuera el examen.</span></li></ol></div>
+  <p class="suave peq hueco-s">Las preguntas están en catalán, como los apuntes; las explicaciones, en castellano. Son ejercicios de práctica, no preguntas del examen.</p>`, 'inicio');
   clic('[data-b]', (e) => resumen(+e.dataset.b));
   clic('[data-f]', () => test(TEST.map((t, i) => i).filter((i) => S.test[i] === 0), 'Mis fallos', practica));
+  clic('[data-x]', () => mixto(true));
 }
 
 // ---------- resumen ----------
@@ -53,11 +55,13 @@ function practica() {
   pinta(`<h1>Practica</h1>
   <h2 class="hueco-m">Test</h2><div class="lista">${BLOCS.map((b) => item('t', b.id, b.id, `Bloc ${b.id}. ${b.t}`, `<small>${aciertos(b.id)} de ${total(b.id)}</small>`)).join('')}</div>
   <div class="fila"><button class="btn pri" data-todo>Las ${TEST.length} mezcladas</button>${fallos.length ? `<button class="btn" data-f>Mis ${fallos.length} fallos</button>` : ''}</div>
+  <h2 class="hueco-g">Test con justificación</h2><div class="lista"><button class="item" style="--c:${B(1).c}" data-j><span class="pt"></span><span class="tx">Cinco preguntas al azar, una por bloque</span>${listo('j')}</button></div>
   <h2 class="hueco-g">Ordena</h2><div class="lista">${ORDENA.map((o, i) => item('o', i, o[0], o[1], listo('o' + i))).join('')}</div>
   <h2 class="hueco-g">Relaciona</h2><div class="lista">${RELACIONA.map((o, i) => item('r', i, o[0], o[1], listo('r' + i))).join('')}</div>
   <h2 class="hueco-g">Escribe la respuesta</h2><div class="lista">${ESCRIBE.map((o, i) => item('e', i, o[0], o[1], listo('e' + i))).join('')}</div>
   <h2 class="hueco-g">Casos prácticos</h2><div class="lista">${CASOS.map((o, i) => item('c', i, o[0], o[1], listo('c' + i))).join('')}</div>`, 'practica');
   clic('[data-t]', (e) => testBloc(+e.dataset.t));
+  clic('[data-j]', () => mixto(false));
   clic('[data-todo]', () => test(azar(TEST.map((t, i) => i)), 'Todo mezclado', practica));
   clic('[data-f]', () => test(azar(fallos), 'Mis fallos', practica));
   clic('[data-o]', (e) => ordena(+e.dataset.o)); clic('[data-r]', (e) => relaciona(+e.dataset.r));
@@ -146,12 +150,54 @@ function caso(i) {
 }
 
 // ---------- simulacro ----------
+// Test con justificación: se elige la opción y se escribe por qué. Con «todo», además tres preguntas escritas y un caso (5 + 5, contando la actividad B2B).
+function mixto(todo) {
+  const js = BLOCS.map((b) => azar(JUST.filter((j) => TEST[j.i][0] === b.id))[0]), volver = todo ? examen : practica;
+  const esc3 = todo ? azar(BLOCS.map((b) => azar(ESCRIBE.map((e, i) => i).filter((i) => ESCRIBE[i][0] === b.id))[0])).slice(0, 3).sort((x, y) => x - y) : [];
+  const ci = todo ? azar(CASOS.map((c, i) => i))[0] : -1, c = CASOS[ci];
+  const ps = js.map((j) => ({ id: 'j_' + j.i, j, q: TEST[j.i][1], ideas: j.ideas, mod: j.mod, v: 1 }))
+    .concat(esc3.map((i) => ({ id: 'm_e' + i, q: ESCRIBE[i][1], ideas: ESCRIBE[i][2], mod: ESCRIBE[i][3], v: 1 })))
+    .concat(todo ? c[3].map((p, k) => ({ id: `m_c${ci}_${k}`, q: p[0], ideas: p[1], mod: p[2], v: 1 / c[3].length })) : []);
+  ps.forEach((p) => { S.txt[p.id] = ''; }); guarda();
+  const caja = (p, k) => cuadro(p.id, p.q, p.ideas, p.mod, k + 1);
+  pinta(`${bAtras('Salir')}<h1>${todo ? 'Simulacro 5 + 5' : 'Test con justificación'}</h1><p class="suave hueco-s">Elige la respuesta y escribe por qué, en catalán. Se corrige todo al final.</p>
+  ${ps.slice(0, 5).map(caja).join('')}${todo ? `<h2 class="hueco-g">Preguntas para escribir</h2>${ps.slice(5, 8).map((p, k) => caja(p, k + 5)).join('')}<div class="cab hueco-m"><h2>9. Caso: ${c[1]}</h2><p>${esc(c[2])}</p></div>${ps.slice(8).map((p) => cuadro(p.id, p.q, p.ideas, p.mod)).join('')}<p class="suave hueco-s">La décima es la actividad B2B, que ya entregaste.</p>` : ''}
+  <div class="hoja" id="res" aria-live="polite"><button class="btn pri ancho" style="margin-top:0" data-fin>Corregir</button></div>`, todo ? 'examen' : 'practica');
+  const op = {}, val = {}; let hecho = false;
+  const nota = () => {
+    if (!hecho) return;
+    const t = ps.reduce((x, p, k) => x + p.v * (p.j ? (op[k] === 0 ? 0.5 + 0.5 * (val[k] || 0) : 0) : val[k] || 0), 0), buenas = js.filter((j, k) => op[k] === 0).length;
+    if (!todo) { S.hecho.j = `${COMA(t)} de 5`; guarda(); }
+    $('#res').innerHTML = `<p class="nota">${COMA(t)}</p><p class="hueco-s">sobre ${todo ? '9, sin contar el punto de la actividad B2B' : '5'}. Has acertado ${buenas} de 5 en el test. Cuento medio punto por la opción y medio por la justificación; no sé cómo puntúa la profesora.</p><div class="fila"><button class="btn pri" data-o>${todo ? 'Otro simulacro' : 'Otras cinco'}</button><button class="btn" data-v>${todo ? 'Volver' : 'Más ejercicios'}</button></div>`;
+    $('#res [data-o]').addEventListener('click', () => mixto(todo)); $('#res [data-v]').addEventListener('click', volver);
+  };
+  $$('.pregunta').forEach((d, k) => {
+    const p = ps[k]; activaCuadro(d, p.ideas, p.mod, (v, n) => { val[k] = v / n; nota(); }); $('.corr', d).hidden = true;
+    if (!p.j) return;
+    $('label', d).insertAdjacentHTML('beforebegin', `<div class="ops">${azar([0, 1, 2, 3]).map((o) => `<button class="op" data-o="${o}" aria-pressed="false">${esc(TEST[p.j.i][2][o])}</button>`).join('')}</div>`);
+    $('label span', d).textContent = 'Per què?'; $('textarea', d).placeholder = 'La correcta és… perquè…';
+    $$('.op', d).forEach((x) => x.addEventListener('click', () => { op[k] = +x.dataset.o; $$('.op', d).forEach((y) => { y.classList.toggle('sel', x === y); y.setAttribute('aria-pressed', x === y); }); }));
+  });
+  atras(0, volver);
+  clic('[data-fin]', () => {
+    $$('.pregunta').forEach((d, k) => {
+      if (ps[k].j) {
+        if (op[k] != null) S.test[ps[k].j.i] = op[k] === 0 ? 1 : 0;
+        $$('.op', d).forEach((x) => { const o = +x.dataset.o; x.disabled = true; x.classList.remove('sel'); if (o === 0) x.classList.add('bien'); else if (o === op[k]) x.classList.add('mal'); });
+      }
+      $('.corr', d).hidden = false; $('[data-corr]', d).click();
+    });
+    hecho = true; nota(); $('#res').scrollIntoView({ block: 'center' });
+  });
+}
 function examen() {
-  pinta(`<h1>Simulacro</h1><p class="hueco-s">La profesora dice que la actividad B2B vale por una pregunta de 1 punto. Por eso el largo tiene 9 preguntas: la décima es esa. El formato real no está publicado.</p>
-  <div class="hoja"><h2>Largo: 9 preguntas escritas</h2><p class="hueco-s">Seis de teoría, al menos una por bloque, y un caso de tres apartados. Calcula una hora.</p><button class="btn pri ancho" data-l>Empezar el largo</button></div>
+  pinta(`<h1>Simulacro</h1><p class="hueco-s">Según compañeros de clase, son cinco de test, justificando la respuesta, y cinco de escribir. La profesora dice que la actividad B2B vale por una pregunta de 1 punto, así que aquí salen nueve.</p>
+  <div class="hoja"><h2>5 + 5: como dicen que será</h2><p class="hueco-s">Cinco de test con justificación, una por bloque, tres de teoría y un caso. Calcula 45 minutos.</p><button class="btn pri ancho" data-m>Empezar el 5 + 5</button></div>
+  <div class="hoja"><h2>Cómo justificar una de test</h2>${COMO_JUST}</div>
+  <div class="hoja"><h2>Largo: 9 preguntas escritas</h2><p class="hueco-s">Seis de teoría, al menos una por bloque, y un caso de tres apartados. Calcula una hora.</p><button class="btn ancho" data-l>Empezar el largo</button></div>
   <div class="hoja"><h2>Corto: 20 preguntas de test</h2><p class="hueco-s">Cuatro de cada bloque. Unos 8 minutos.</p><button class="btn ancho" data-c>Empezar el corto</button></div>`, 'examen');
   clic('[data-c]', () => test(azar(BLOCS.flatMap((b) => azar(TEST.map((t, i) => i).filter((i) => TEST[i][0] === b.id)).slice(0, 4))), 'Simulacro corto', examen));
-  clic('[data-l]', largo);
+  clic('[data-l]', largo); clic('[data-m]', () => mixto(true));
 }
 function largo() {
   const idx = ESCRIBE.map((e, i) => i), una = BLOCS.map((b) => azar(idx.filter((i) => ESCRIBE[i][0] === b.id))[0]);
